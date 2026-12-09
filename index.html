@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Wisselweekenden · Vinea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+/* VOICE: praktisch, opgeruimd, voor kaderleden op hun telefoon
+   IDEA: het clipboard/draaiboek van een wisselweekend, maar dan live
+   PICTURE: seizoenslint met alle weekenden; per weekend een teal kopband met de datum groot
+   COLOUR and TYPE: Vinea-teal #00B2BF dominant, diep teal als steun, koraal voor deadlines; Figtree
+   LAYOUT: één kolom tot 1100px, tabs per weekend, tabellen stapelen op de telefoon */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1416);--ink:light-dark(#172024,#e6eff0);--mut:light-dark(#5a6a70,#94a6ab);--line:light-dark(#dfe8ea,#263438);--card:light-dark(#ffffff,#141c1f);--soft:light-dark(#e8f7f8,#11292c);--teal:#00B2BF;--deep:light-dark(#00737c,#62d8e0);--coral:light-dark(#d9472c,#ff8b72);--sun:light-dark(#b98500,#ffd25e);--ok:light-dark(#11825a,#5fd39f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}h2{font-size:24px}h3{font-size:18px}
+a{color:var(--deep)}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+
+
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+.logo{width:92px;height:22px;color:var(--teal);flex:none}
+.brand{font-weight:700;font-size:17px;margin-right:auto}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600}
+.nav a.on{background:var(--soft);color:var(--deep)}
+.demo{background:var(--soft);color:var(--deep);font-size:13px;text-align:center;padding:6px 16px}
+
+
+.gate{position:fixed;inset:0;z-index:20;background:var(--teal);display:grid;place-items:center;padding:20px}
+.gate[hidden]{display:none}
+.gate form{background:var(--card);border-radius:18px;padding:28px;width:min(380px,100%);box-shadow:0 20px 60px #0004}
+.gate .logo{width:120px;height:29px;margin-bottom:18px}
+.gate h1{font-size:26px;margin-bottom:6px}.gate p{color:var(--mut);margin:0 0 16px}
+.in{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.in:focus-visible,.btn:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--deep);color:#fff;font-weight:700;cursor:pointer}
+:root[data-theme=dark] .btn,.btn{color:light-dark(#fff,#062326)}
+.btn.ghost{background:transparent;color:var(--deep);border:1px solid var(--line)}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:14px}
+.err{color:var(--coral);font-size:14px;min-height:20px;margin-top:6px}
+
+
+.band{padding:clamp(24px,4vw,48px) 0}
+.lead{color:var(--mut);max-width:62ch;margin:8px 0 0}
+.lint{margin-top:22px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.lint .g{display:grid;grid-template-columns:70px repeat(9,minmax(0,1fr))}
+.lint .h{font-size:13px;color:var(--mut);padding:8px 4px;text-align:center;border-bottom:1px solid var(--line)}
+.lint .r{font-weight:700;font-size:14px;padding:10px 8px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.lint .c{padding:6px 3px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);position:relative}
+.lint .c a{display:flex;flex-direction:column;justify-content:center;height:100%;min-height:58px;border-radius:10px;padding:6px;text-decoration:none;font-size:13px;font-weight:700;line-height:1.15;color:var(--ink);background:var(--soft)}
+.lint .c a.sp{background:var(--teal);color:#06282b}
+.lint .c a small{font-weight:500;opacity:.8;margin-top:3px}
+.lint .now{outline:3px solid var(--coral);outline-offset:-3px}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);padding:10px 12px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+@media(max-width:700px){.lint .g{grid-template-columns:48px repeat(9,minmax(54px,1fr))}.lint{overflow-x:auto}.lint .g{min-width:560px}.lint .c a small{display:none}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 12px}
+.chip{min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.chip.on{background:var(--deep);border-color:var(--deep);color:light-dark(#fff,#062326)}
+.list{display:grid;gap:10px}
+.wk{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink)}
+.wk:hover{border-color:var(--teal)}
+.wk .d{font-weight:800;font-size:22px;line-height:1}.wk .d small{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-top:4px}
+.wk .t{font-weight:700;font-size:17px}.wk .m{color:var(--mut);font-size:14px}
+.wk .s{text-align:right;font-size:14px;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--deep);vertical-align:2px;margin-left:6px}
+.tag.sp{background:var(--teal);color:#06282b}.tag.warn{background:light-dark(#fde8e3,#3a1b14);color:var(--coral)}.tag.ok{background:light-dark(#e2f5ec,#10291e);color:var(--ok)}
+.bar{height:6px;border-radius:9px;background:var(--line);margin-top:6px;width:110px;margin-left:auto;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+@media(max-width:600px){.wk{grid-template-columns:70px minmax(0,1fr)}.wk .s{grid-column:1/-1;text-align:left;display:flex;gap:12px;align-items:center}.bar{margin:0}}
+
+
+.hero{background:var(--teal);color:#05292c}
+.hero .wrap{padding-top:18px;padding-bottom:22px}
+.hero a.back{color:#05292c;font-weight:700;text-decoration:none;display:inline-flex;min-height:40px;align-items:center}
+.hero .row{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.hero .big{font-size:clamp(40px,8vw,64px);font-weight:800;line-height:.95;letter-spacing:-.02em}
+.hero .big small{display:block;font-size:16px;font-weight:600;letter-spacing:0;margin-bottom:6px}
+.hero h1{font-size:clamp(26px,4vw,38px)}
+.hero .sub{font-weight:600;margin-top:6px}
+.hero .pill{display:inline-block;background:#05292c;color:var(--teal);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin-left:8px;vertical-align:4px}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--bg)}
+.tabs a{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 14px;text-decoration:none;color:var(--mut);font-weight:700;border-bottom:3px solid transparent}
+.tabs a.on{color:var(--ink);border-color:var(--teal)}
+.tabs a b{font-size:12px;background:var(--coral);color:#fff;border-radius:999px;padding:0 6px;margin-left:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.box{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.box h3{margin-bottom:10px}
+.kv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:6px 14px;margin:0}.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600}
+.people{display:grid;gap:8px}.p{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--soft)}
+.p span{color:var(--mut);font-size:14px}
+ul.clean{margin:0;padding-left:18px}ul.clean li{margin:3px 0}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.tm{font-weight:800;white-space:nowrap;width:64px}
+td.all{background:var(--soft);font-weight:600}
+.sec{margin-top:26px}.sec>h2{margin-bottom:12px}
+.note{font-size:14px;color:var(--mut)}
+
+
+.task{display:grid;grid-template-columns:44px minmax(0,1fr) 200px;gap:10px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line)}
+.task input[type=checkbox]{width:24px;height:24px;accent-color:var(--deep);margin:0 auto}
+.task.done .tt{text-decoration:line-through;color:var(--mut)}
+.task .who{font-size:13px;color:var(--mut)}
+.task .own{min-height:40px;font-size:15px;padding:6px 10px}
+.task .own:not(:placeholder-shown){border-color:var(--teal);background:var(--soft);font-weight:600}
+@media(max-width:600px){.task{grid-template-columns:44px minmax(0,1fr)}.task .ownw{grid-column:2}}
+.day{font-weight:800;margin:18px 0 2px;font-size:15px;color:var(--deep)}
+.msg{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:14px;overflow:hidden}
+.msg header{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--soft);flex-wrap:wrap}
+.msg pre{white-space:pre-wrap;font:15px/1.5 Figtree,system-ui,sans-serif;margin:0;padding:14px}
+.form{display:grid;gap:12px;max-width:520px}
+.form label{font-weight:600;font-size:14px;display:grid;gap:4px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font-weight:600;cursor:pointer}
+.seg input{accent-color:var(--deep);width:18px;height:18px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.stat{border-radius:14px;background:var(--soft);padding:10px 16px;min-width:110px}.stat b{display:block;font-size:28px;line-height:1.1}.stat span{font-size:13px;color:var(--mut)}
+.stat.hi{background:var(--teal);color:#05292c}.stat.hi span{color:#05292c}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.rec{text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px;cursor:pointer;min-height:92px}
+.rec b{display:block;font-size:16px}.rec span{font-size:13px;color:var(--mut)}
+.rec.on{border:2px solid var(--deep);background:var(--soft)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.in.n{width:92px;text-align:right}
+.tot td{font-weight:800;border-top:2px solid var(--ink)}
+.warnbox{border-left:4px solid var(--coral);background:light-dark(#fdf0ec,#2a1712);padding:10px 14px;border-radius:8px;font-size:14px;margin:10px 0}
+.okbox{border-left:4px solid var(--teal);background:var(--soft);padding:10px 14px;border-radius:8px;font-size:14px;margin:10px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
+.toast.show{opacity:1}
+body.staff .nav{display:none}
+.sf{max-width:560px;margin:0 auto}
+.sf .card{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:20px;margin-top:16px}
+.sf h2{font-size:20px;margin-bottom:10px}
+.sf .rules{background:var(--soft);border-radius:12px;padding:12px 14px 12px 32px;margin:8px 0 12px}
+.sf .rules li{margin:4px 0;font-size:15px}
+.big-ok{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--teal);color:#05292c;font-size:34px;font-weight:800;margin-bottom:10px}
+.linkbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.linkbox code{font-size:16px;font-weight:700;color:var(--deep)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0;color:var(--mut);font-size:13px}
+
+.load{padding:60px 0;text-align:center;color:var(--mut)}
+.load i{display:inline-block;width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--teal);border-radius:50%;animation:sp 0.8s linear infinite;margin-bottom:10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.dirty{background:var(--sun);color:#2b2000;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.savebar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.nav button{min-height:44px;padding:0 12px;border:0;background:none;font-weight:600;color:var(--mut);cursor:pointer}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><path id="lg" fill="currentColor" d="M0 .03 33.06 102.58h29.69L95.54.03H64.52L47.77 51.3 30.85.03ZM104.4.03v24.48l29.25-8.43V.03Zm0 38.23h29.25v64.32H104.4Zm48.3 64.32h27.48V34.72l30.12 67.86h34.57V.03h-26.59l.44 65.73L188.15.03H152.7Zm110.78 0h62.03l6.64-21.74-41.21.45.44-19.08 33.67.44.46-24.39h-33.69V24.51h49.19V.03h-77.54Zm73.11 0h30.12l20.82-64.32h23.5L398.63.03h-29.25Zm52.73-38.58 10.64 38.58h32.17l-14.02-38.58Z"/></defs></svg>
+<header class="top">
+  <div class="wrap">
+    <a href="#seizoen" aria-label="Naar het seizoensoverzicht"><svg class="logo" viewBox="0 0 433 103"><use href="#lg"/></svg></a>
+    <span class="brand" id="brand">Wisselweekenden</span>
+    <nav class="nav" id="nav"><a href="#seizoen" id="nav-seizoen">Seizoen</a><button id="uit" type="button">Uitloggen</button></nav>
+  </div>
+</header>
+
+<div class="gate" id="gate" hidden>
+  <form id="gateForm">
+    <svg class="logo" viewBox="0 0 433 103" style="color:var(--teal)"><use href="#lg"/></svg>
+    <h1>Wisselweekenden</h1>
+    <p>Voor kader en StafCo.</p>
+    <label style="display:grid;gap:4px;font-weight:600;font-size:14px;margin-bottom:10px">Je naam<input class="in" id="gateNaam" autocomplete="name" required></label>
+    <label style="display:grid;gap:4px;font-weight:600;font-size:14px">Toegangscode<input class="in" id="gateCode" autocomplete="off" required></label>
+    <div class="err" id="gateErr"></div>
+    <button class="btn" style="width:100%">Verder</button>
+  </form>
+</div>
+
+<main id="app"><div class="load"><i></i><div>Laden…</div></div></main>
+<div class="toast" id="toast" role="status"></div>
+<footer><div class="wrap">Vinea Zeilscholen · wisselweekenden · materiaal: <a href="https://vinea-materiaal.nl">vinea-materiaal.nl</a></div></footer>
+
+<script>
+{
+const API = window.WW_API || 'https://script.google.com/macros/s/AKfycbzM11L4A5E5BpFGf1K7MSTXqTV0esu8iPhUjgV6CUZBJGV51VMtbLdZ4NgbEPx3ejm2/exec';
+const LS = { get: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} }, del: k => { try { localStorage.removeItem(k) } catch (e) {} } };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = v => { const x = Number(String(v ?? '').replace(',', '.')); return isFinite(x) ? x : 0 };
+const eur = v => '€ ' + (Math.round(v * 100) / 100).toFixed(2).replace('.', ',');
+const DG = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'], DL = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'], MN = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'], ML = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const fK = d => `${DG[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}`, fL = d => `${DL[d.getDay()]} ${d.getDate()} ${ML[d.getMonth()]}`;
+const hm = d => `${('0' + d.getHours()).slice(-2)}:${('0' + d.getMinutes()).slice(-2)}`;
+const sameD = (a, b) => a.toDateString() === b.toDateString();
+const wDate = w => { const [y, m, d] = String(w.datum).split('-').map(Number); return new Date(y, m - 1, d) };
+const app = document.getElementById('app'), gate = document.getElementById('gate');
+let D = null, CODE = LS.get('ww-code') || '', ME = LS.get('ww-naam') || '', filt = 'alle';
+const drafts = {};
+
+function toast(t) { const e = document.getElementById('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('show'), 2200) }
+async function copy(text) { try { await navigator.clipboard.writeText(text); toast('Gekopieerd') } catch (e) { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('Gekopieerd') } catch (x) { toast('Kopiëren lukte niet; selecteer de tekst zelf') } ta.remove() } }
+async function get(p) { const r = await fetch(API + '?' + new URLSearchParams(p)); return r.json() }
+async function post(b) {
+  try { const r = await fetch(API, { method: 'POST', body: JSON.stringify(b) }); const j = await r.json();
+    if (!j.ok) { toast(j.fout || 'Opslaan mislukt'); if (j.code === 'toegang') logout() } return j }
+  catch (e) { toast('Geen verbinding; probeer het opnieuw'); return { ok: false } }
+}
+
+/* ---------- data-hulpjes ---------- */
+const W = id => D && D.weekenden.find(w => w.id === id);
+const vb = w => w.voorbereiding || {};
+const site = () => (D?.instellingen?.site_url || location.host).replace(/^https?:\/\//, '').replace(/\/$/, '');
+const alink = w => `${site()}/aanmelden/${w.id}`;
+function geldt(gv, w) { const t = String(gv || '').toLowerCase().split(',').map(x => x.trim()).filter(Boolean); return !t.length || t.includes('alle') || t.some(x => x === w.locatie || x === w.type || x === w.regio || x === w.soort) }
+const tasks = w => D.taken.filter(t => t.id && geldt(t.geldt_voor, w)).sort((a, b) => a.dag - b.dag);
+const isDone = (w, t) => t.automatisch === 'stafco' ? !!vb(w).stafco : t.automatisch === 'recept' ? !!vb(w).recept : !!w.taakstatus?.[t.id]?.klaar;
+function progress(w) { const T = tasks(w), now = new Date(); return [T.filter(t => isDone(w, t)).length, T.length, T.filter(t => !isDone(w, t) && addD(wDate(w), t.dag + 1) <= now).length] }
+function ownerDefault(w, t) { const k = w.kader || {}, sc = vb(w).stafco || 'StafCo', hi = k.hi || 'HI'; return { 'HI': hi, 'Zeilcoach': k.zeilcoach || 'Zeilcoach', 'Kader': 'Kader (' + hi + ')', 'StafCo': sc, 'HI + StafCo': hi + ' + ' + sc }[t.standaard_rol] || t.standaard_rol }
+const aanm = w => w.aanmeldingen || [];
+const present = w => aanm(w).filter(p => p.blijft === 'ja');
+function counts(w) { const P = present(w), E = P.filter(p => p.eet_mee); return { n: P.length, e: E.length, v: E.filter(p => p.vega).length, d: P.filter(p => p.allergie), no: aanm(w).filter(p => p.blijft === 'nee').length } }
+const recepten = () => { const m = new Map(); D.recepten.forEach(r => { if (!m.has(r.id)) m.set(r.id, { id: r.id, l: r.recept, d: r.omschrijving, i: [] }); m.get(r.id).i.push(r) }); return m };
+function lijn(it, people) { const need = it.per_persoon * people, packs = people > 0 ? Math.max(1, Math.ceil(need / (it.verpakking || 1) - 1e-9)) : 0; return { n: it.product, q: it.ah_zoekterm, need, u: it.eenheid, packs, pl: it.verpakking_label, cost: packs * it.prijs, people } }
+function boodschappen(w) {
+  const c = counts(w), v = vb(w), R = recepten(), p = v.mee_eters_aangepast !== '' && v.mee_eters_aangepast != null ? num(v.mee_eters_aangepast) : c.e, vg = Math.min(p, c.v);
+  const eten = v.recept && R.get(v.recept) ? R.get(v.recept).i.map(it => lijn(it, it.voor === 'vega' ? vg : it.voor === 'niet-vega' ? p - vg : p)).filter(x => x.people > 0) : [];
+  const hap = (R.get('stafhap')?.i || []).map(it => lijn(it, c.n));
+  const fpp = v.flesjes_pp !== '' && v.flesjes_pp != null ? num(v.flesjes_pp) : D.instellingen.flesjes_pp, vr = num(v.voorraad_bier);
+  const drank = (R.get('drank')?.i || []).map((it, i) => { if (i === 0) { const need = Math.max(0, c.n * fpp - vr), packs = Math.ceil(need / (it.verpakking || 1)); return { n: it.product, q: it.ah_zoekterm, need: c.n * fpp, u: it.eenheid, packs, pl: it.verpakking_label, cost: packs * it.prijs } } return lijn(it, c.n) });
+  return { p, vg, fpp, vr, eten, hap, drank, c }
+}
+const fmtNeed = (q, u) => u === 'g' || u === 'ml' ? (q >= 1000 ? (Math.round(q / 100) / 10 + '').replace('.', ',') + (u === 'g' ? ' kg' : ' l') : Math.round(q) + ' ' + u) : (Math.round(q * 10) / 10 + '').replace('.', ',') + ' ' + u;
+const ah = q => 'https://www.ah.nl/zoeken?query=' + encodeURIComponent(q);
+
+/* afrekening: zelfde regels als het script en de Excel */
+function draft(w) {
+  if (drafts[w.id]) return drafts[w.id];
+  const a = w.afrekening || {}, I = D.instellingen, pers = {};
+  (a.personen || []).forEach(p => pers[p.naam] = { s: p.barschaal, b: p.betaald });
+  const f = k => a[k] ?? '';
+  return drafts[w.id] = { bier_begin: f('bier_begin'), bier_bij: f('bier_bij'), bier_eind: f('bier_eind'), nul_begin: f('nul_begin'), nul_bij: f('nul_bij'), nul_eind: f('nul_eind'),
+    prijs_flesje: a.prijs_flesje || String(I.prijs_flesje).replace('.', ','), bijdrage_pp: a.bijdrage_pp || String(I.bijdrage_kantoor).replace('.', ','),
+    bon1_omschrijving: f('bon1_omschrijving'), bon1: f('bon1'), bon2_omschrijving: f('bon2_omschrijving'), bon2: f('bon2'), bon3_omschrijving: f('bon3_omschrijving'), bon3: f('bon3'),
+    incidenteel: f('incidenteel'), incidenteel_van: f('incidenteel_van'), verdeling: a.verdeling || 'hoofdelijk', sumup: f('sumup'), pers, dirty: false }
+}
+function calc(w) {
+  const a = draft(w), P = present(w), n = P.length;
+  const gb = Math.max(0, num(a.bier_begin) + num(a.bier_bij) - num(a.bier_eind)), gn = Math.max(0, num(a.nul_begin) + num(a.nul_bij) - num(a.nul_eind)), beer = (gb + gn) * num(a.prijs_flesje);
+  const din = num(a.bon1) + num(a.bon2) + num(a.bon3), kant = num(a.bijdrage_pp) * n, bij = kant + num(a.incidenteel), tot = beer + din, pay = Math.max(0, tot - bij), f = tot ? pay / tot : 0;
+  const ps = P.map(p => ({ n: p.naam, s: a.pers[p.naam]?.s || '', b: !!a.pers[p.naam]?.b }));
+  const ss = ps.reduce((s, p) => s + num(p.s), 0);
+  const per = ps.map(p => ({ ...p, v: Math.ceil(((a.verdeling === 'barschalen' ? (ss ? beer * num(p.s) / ss : 0) : (n ? beer / n : 0)) + (n ? din / n : 0)) * f * 100 - 1e-9) / 100 }));
+  const sum = per.reduce((s, p) => s + p.v, 0);
+  return { gb, gn, beer, din, kant, bij, tot, pay, over: Math.max(0, bij - tot), n, per, sum, avg: n ? pay / n : 0, miss: a.verdeling === 'barschalen' && ps.some(p => !p.s), paid: per.filter(p => p.b).length }
+}
+function fill(t, w) {
+  const k = w.kader || {}, v = vb(w), c = calc(w), a = draft(w), s = new Date(w.sluit);
+  const map = { datum: fL(wDate(w)), datum_kort: fK(wDate(w)), type: w.type_naam, plek: w.locatie_naam, aanmeldlink: alink(w), link: site(), hi: k.hi || 'de HI', zeilcoach: k.zeilcoach || 'de zeilcoach', schipper: k.schipper || 'de schipper',
+    stafco: v.stafco || 'volgt', organisatoren: [v.organisator_1, v.organisator_2].filter(Boolean).join(' en ') || 'volgt', sumup: a.sumup || '(SumUp-link invullen bij Afrekening)',
+    bedragen: c.per.map(p => `${p.n}  ${eur(p.v)}`).join('\n') || '(bedragen verschijnen zodra de afrekening is ingevuld)', bijdrage: eur(num(a.bijdrage_pp)), deadline: `${DL[s.getDay()]} ${hm(s)}`, deadline_tijd: hm(s) };
+  return String(t).replace(/\{(\w+)\}/g, (m, x) => x in map ? map[x] : m)
+}
+
+/* ---------- seizoen ---------- */
+function vSeason() {
+  const ws = D.weekenden.slice().sort((a, b) => a.datum.localeCompare(b.datum) || a.regio.localeCompare(b.regio)), today = addD(new Date(), 0);
+  const dates = [...new Set(ws.map(w => w.datum))], regios = [...new Set(D.locaties.map(l => l.regio))];
+  const next = ws.find(w => addD(wDate(w), 1) >= new Date(today.getFullYear(), today.getMonth(), today.getDate()));
+  const cell = w => { if (!w) return '<div class="c"></div>'; const now = next && w.datum === next.datum; return `<div class="c${now ? ' now' : ''}"><a href="#w/${esc(w.id)}" class="${w.soort === 'speciaal' ? 'sp' : ''}">${esc(w.type_naam)}<small>${esc(w.locatie_naam)}</small></a></div>` };
+  const lbl = d => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${MN[m - 1]}` };
+  const sh = ws.filter(w => filt === 'alle' || w.regio === filt);
+  return `<section class="band"><div class="wrap"><h1 style="font-size:clamp(30px,5vw,46px)">Wisselweekenden ${esc((dates[0] || '').slice(0, 4))}</h1>
+  <p class="lead">Elk weekend op één plek: waar, wat, wie verantwoordelijk is, wat er wanneer moet gebeuren, het eten en de afrekening.</p>
+  <div class="lint"><div class="g" style="grid-template-columns:70px repeat(${dates.length},minmax(${dates.length > 9 ? 70 : 0}px,1fr));min-width:${dates.length * 64 + 70}px"><div class="h"></div>${dates.map(d => `<div class="h">${lbl(d)}</div>`).join('')}
+  ${regios.map(r => `<div class="r">${r[0].toUpperCase() + r.slice(1)}</div>` + dates.map(d => cell(ws.find(w => w.datum === d && w.regio === r))).join('')).join('')}</div>
+  <div class="leg"><span><i style="background:var(--soft);border:1px solid var(--line)"></i>Normaal: HI eindverantwoordelijk</span><span><i style="background:var(--teal)"></i>Speciaal: StafCo regelt programma</span><span><i style="outline:3px solid var(--coral);outline-offset:-3px"></i>Eerstvolgend</span></div></div>
+  <div class="filters">${['alle', ...regios].map(f => `<button class="chip${filt === f ? ' on' : ''}" data-filt="${f}">${f === 'alle' ? 'Alle weekenden' : f[0].toUpperCase() + f.slice(1)}</button>`).join('')}</div>
+  <div class="list">${sh.map(w => { const [d, t, late] = progress(w), a = w.afrekening, done = a && num(a.aanwezig) > 0;
+    return `<a class="wk" href="#w/${esc(w.id)}"><div class="d">${lbl(w.datum)}<small>${esc(w.regio[0].toUpperCase() + w.regio.slice(1))}</small></div>
+    <div><div class="t">${esc(w.type_naam)}<span class="tag${w.soort === 'speciaal' ? ' sp' : ''}">${esc(w.soort)}</span>${late ? `<span class="tag warn">${late} te laat</span>` : ''}</div>
+    <div class="m">${esc(w.locatie_naam)} · HI ${esc(w.kader?.hi || '–')} · StafCo ${vb(w).stafco ? esc(vb(w).stafco) : '<b style="color:var(--coral)">nog open</b>'}</div></div>
+    <div class="s">${done ? `<span class="tag ok">${eur(num(a.gemiddeld_pp))} p.p.</span>` : `${d}/${t} taken`}<div class="bar"><i style="width:${t ? Math.round(d / t * 100) : 0}%"></i></div></div></a>` }).join('') || '<p>Nog geen weekenden. Vul het tabblad Weekenden in de Sheet.</p>'}</div>
+  <p class="note" style="margin-top:14px">Bij afgelopen weekenden staat wat het per persoon kostte, zodat StafCo en commissie weekenden kunnen vergelijken.</p></div></section>`
+}
+
+/* ---------- weekend ---------- */
+function vWeek(id, tab) {
+  const w = W(id); if (!w) return `<section class="band"><div class="wrap"><p>Dit weekend bestaat niet (meer).</p><a href="#seizoen">← Alle weekenden</a></div></section>`;
+  const [d, t, late] = progress(w), c = counts(w), wd = wDate(w);
+  const tabs = [['overzicht', 'Overzicht'], ['taken', 'Taken', late], ['appjes', 'Appjes'], ['aanmelden', 'Aanmelden'], ['eten', 'Eten & bestelling'], ['afrekening', 'Afrekening']];
+  const body = ({ overzicht: tOverzicht, taken: tTaken, appjes: tAppjes, aanmelden: tAanmelden, eten: tEten, afrekening: tAfrekening }[tab] || tOverzicht)(w);
+  return `<section class="hero"><div class="wrap"><a class="back" href="#seizoen">← Alle weekenden</a>
+  <div class="row"><div class="big"><small>${DL[wd.getDay()]} – ${DL[addD(wd, 1).getDay()]}</small>${wd.getDate()}/${addD(wd, 1).getDate()} ${MN[wd.getMonth()]}</div>
+  <div><h1>${esc(w.type_naam)}<span class="pill">${esc(w.soort)}</span></h1><div class="sub">${esc(w.locatie_naam)} · ${esc(w.regio[0].toUpperCase() + w.regio.slice(1))} · ${c.n} aangemeld · ${d}/${t} taken klaar</div></div></div></div></section>
+  <nav class="tabs" aria-label="Onderdelen"><div class="wrap" style="display:flex;gap:4px">${tabs.map(([k, l, b]) => `<a href="#w/${esc(id)}/${k}" class="${k === (tab || 'overzicht') ? 'on' : ''}">${l}${b ? `<b>${b}</b>` : ''}</a>`).join('')}</div></nav>
+  <section class="band" style="padding-top:22px"><div class="wrap">${body}</div></section>`
+}
+
+function tOverzicht(w) {
+  const k = w.kader || {}, v = vb(w), st = v.stafco, sp = w.soort === 'speciaal', T = D.types.find(x => x.id === w.type) || {};
+  const resp = sp ? [['Randvoorwaarden en programma', 'StafCo'], ['Activiteit', 'StafCo'], ['Excessen: drank en bedtijd', 'HI'], ['De rest, ook bestelling en afrekening', 'HI'], ['Volgende ochtend', 'HI']] : [['Eindverantwoordelijk', 'HI'], ['Stafspel', 'StafCo'], ['Al het andere: bestelling, drank, bedtijd, afrekening', 'HI / kader'], ['Volgende ochtend', 'HI']];
+  const rows = D.tijdsplanning.filter(r => r.sjabloon === w.tijdsplanning), multi = rows.some(r => r.oude_staf || r.nieuwe_staf || r.oud_kader || r.nieuw_kader);
+  const regels = D.regels.filter(r => r.tonen_aan !== 'staf' && geldt(r.geldt_voor, w));
+  const pk = (n, r, sub) => `<div class="p"><div><b>${n ? esc(n) : '<span style="color:var(--mut)">nog niet in het rooster</span>'}</b><br><span>${r}${sub || ''}</span></div></div>`;
+  return `<div class="grid2">
+  <div class="box"><h3>Verantwoordelijk</h3><div class="people">${pk(k.hi, 'HI nieuwe week', ' · eindverantwoordelijk')}${pk(k.zeilcoach, 'Zeilcoach nieuwe week')}${pk(k.schipper, 'Schipper nieuwe week')}
+   <div class="p" style="background:${st ? 'var(--soft)' : 'light-dark(#fdf0ec,#2a1712)'}"><div><b>${st ? esc(st) : 'Nog geen StafCo'}</b><br><span>Aanspreekpunt StafCo</span></div>${st ? `<button class="btn ghost sm" data-act="unstaf">Uitschrijven</button>` : ''}</div>
+   ${st ? '' : `<form class="seg" data-form="staf" style="margin-top:4px"><input class="in" name="n" value="${esc(ME)}" placeholder="Jouw naam (StafCo)" style="flex:1 1 160px" required><button class="btn sm">Ik pak dit weekend</button></form>`}
+  </div><p class="note" style="margin:10px 0 0">Kader uit het rooster: ${esc(w.week_nieuw || w.week_oud)} op ${esc(w.locatie_naam)}.</p></div>
+  <div class="box"><h3>Wie doet wat</h3><dl class="kv">${resp.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
+   <p class="note" style="margin:12px 0 6px">StafCo en HI stemmen altijd samen af (belmoment in de week ervoor).</p>
+   <h3 style="margin-top:14px;font-size:15px">Organisatoren uit de staf</h3>
+   <div class="seg">${[1, 2].map(i => `<input class="in" data-org="${i}" value="${esc(v['organisator_' + i] || '')}" placeholder="Ervaren staflid ${i}" style="flex:1 1 140px">`).join('')}</div>
+   <p class="note" style="margin:6px 0 0">Zij bewaken de tijdsplanning en delegeren koken, corvee en glasbak.</p></div></div>
+  <div class="sec"><h2>Invulling</h2><p style="max-width:70ch">${esc(T.invulling || '')}</p>${sp ? '<p class="note">Programma, tijden en taakverdeling volgens het draaiboek van StafCo.</p>' : ''}${w.notitie ? `<p class="note">${esc(w.notitie)}</p>` : ''}</div>
+  <div class="sec"><h2>Tijdsplanning zaterdag</h2>${rows.length ? `<table class="stack"><thead><tr><th>Tijd</th>${multi ? '<th>Oude staf</th><th>Nieuwe staf</th><th>Oud kader</th><th>Nieuw kader</th>' : '<th>Iedereen</th>'}</tr></thead><tbody>
+   ${rows.map(r => `<tr><td class="tm">${esc(r.tijd)}</td>${r.iedereen ? `<td colspan="${multi ? 4 : 1}" class="all" data-l="Iedereen">${esc(r.iedereen)}</td>` : multi ? [r.oude_staf, r.nieuwe_staf, r.oud_kader, r.nieuw_kader].map(x => `<td>${esc(x)}</td>`).join('') : '<td></td>'}</tr>`).join('')}</tbody></table>` : `<p class="note">Nog geen tijdsplanning voor sjabloon "${esc(w.tijdsplanning)}". Vul het tabblad Tijdsplanning in de Sheet.</p>`}</div>
+  <div class="sec grid2"><div class="box"><h3>Regels en afspraken</h3><ul class="clean">${regels.map(r => `<li>${esc(r.tekst)}</li>`).join('')}</ul></div>
+  <div class="box"><h3>Randvoorwaarden regelen</h3><ul class="clean"><li>Bier en radlers</li><li>Avondeten</li><li>Stafhap</li><li>Zeilmateriaal</li><li>Wat nodig is voor het spel</li></ul></div></div>`
+}
+
+function tTaken(w) {
+  const T = tasks(w), by = {}, now = new Date(); T.forEach(t => (by[t.dag] ||= []).push(t));
+  const ppl = [...new Set([w.kader?.hi, w.kader?.zeilcoach, w.kader?.schipper, vb(w).stafco, vb(w).organisator_1, vb(w).organisator_2].filter(Boolean))];
+  return `<p class="lead" style="margin:0 0 6px">Vink af wat klaar is; rood betekent dat de dag voorbij is en het nog openstaat. Rechts staat wie het doet: grijs is de standaard, typ of kies een naam om het aan iemand anders te geven.</p><datalist id="ppl">${ppl.map(n => `<option value="${esc(n)}">`).join('')}</datalist>` +
+  Object.keys(by).sort((a, b) => a - b).map(dd => { const day = addD(wDate(w), +dd);
+    return `<div class="day">${fK(day)}${sameD(day, now) ? ' · vandaag' : ''}</div>` + by[dd].map(t => { const done = isDone(w, t), late = !done && addD(day, 1) <= now, auto = !!t.automatisch, own = w.taakstatus?.[t.id]?.verantwoordelijke || '';
+      return `<div class="task${done ? ' done' : ''}"><input type="checkbox" ${done ? 'checked' : ''} ${auto ? 'disabled' : ''} data-task="${esc(t.id)}" id="t-${esc(t.id)}"><label for="t-${esc(t.id)}" style="cursor:pointer"><div class="tt">${esc(t.taak)}${t.deadline ? ` <span class="tag warn">vóór ${esc(t.deadline)}</span>` : ''}${late ? ' <span class="tag warn">te laat</span>' : ''}</div><div class="who">Standaard: ${esc(t.standaard_rol)}${auto ? ' · vinkt vanzelf af' : ''}</div></label><div class="ownw"><input class="in own" list="ppl" data-own="${esc(t.id)}" value="${esc(own)}" placeholder="${esc(ownerDefault(w, t))}" aria-label="Verantwoordelijk: ${esc(t.taak)}"></div></div>` }).join('') }).join('')
+}
+
+const msgs = w => D.appjes.filter(m => geldt(m.geldt_voor, w)).sort((a, b) => a.dag - b.dag);
+function tAppjes(w) {
+  return `<p class="lead" style="margin:0 0 16px">Kant-en-klare teksten uit de Sheet. Datum, plek, namen en bedragen vult de site zelf in; jij kopieert en plakt.</p>` + msgs(w).map((m, i) => { const day = addD(wDate(w), m.dag);
+    return `<div class="msg"><header><div><b>${fK(day)}${m.tijd ? ' ' + esc(m.tijd) : ''}</b> · ${esc(m.van)} → ${esc(m.aan)}</div><button class="btn sm" data-copy="${i}">Kopieer</button></header><pre>${esc(fill(m.tekst, w))}</pre></div>` }).join('')
+}
+
+function tAanmelden(w) {
+  const L = aanm(w), c = counts(w), s = new Date(w.sluit);
+  return `<div class="linkbox"><div style="flex:1 1 240px"><div class="note">Staflink (zonder code, alleen het aanmeldscherm)</div><code>${esc(alink(w))}</code></div><button class="btn sm" data-act="copylink">Kopieer link</button><a class="btn ghost sm" href="/aanmelden/${esc(w.id)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Bekijk als staflid</a></div>
+  <div class="stats"><div class="stat hi"><b>${c.n}</b><span>blijven</span></div><div class="stat"><b>${c.e}</b><span>eten mee</span></div><div class="stat"><b>${c.v}</b><span>vegetarisch</span></div><div class="stat"><b>${c.no}</b><span>blijven niet</span></div><div class="stat"><b>${fK(s)} ${hm(s)}</b><span>${new Date() < s ? 'sluit aanmelden' : 'aanmelden gesloten'}</span></div></div>
+  ${c.d.length ? `<div class="okbox"><b>Allergieën en dieetwensen:</b> ${c.d.map(p => esc(p.naam) + ' (' + esc(p.allergie) + ')').join(', ')}<br><span class="note">Alleen zichtbaar voor kader en StafCo; wordt na het weekend gewist.</span></div>` : ''}
+  <table class="stack"><thead><tr><th>Naam</th><th>Blijft</th><th>Eet mee</th><th>Allergie / dieet</th><th>Akkoord</th><th></th></tr></thead><tbody>${L.map(p => `<tr><td><b>${esc(p.naam)}</b></td><td>${p.blijft === 'ja' ? 'ja' : 'nee'}</td><td>${p.blijft === 'ja' ? (p.eet_mee ? (p.vega ? 'ja, vega' : 'ja') : 'nee') : '–'}</td><td>${esc(p.allergie)}</td><td>${p.akkoord ? '<span class="tag ok">ja</span>' : '<span class="tag warn">door HI</span>'}</td><td><button class="btn ghost sm" data-del="${esc(p.naam)}">Verwijder</button></td></tr>`).join('') || '<tr><td colspan="6">Nog niemand aangemeld.</td></tr>'}</tbody></table>
+  <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">Iemand zelf toevoegen (ook na sluiting)</summary>
+  <form class="form" data-form="aanm" style="margin-top:8px"><label>Naam<input class="in" name="n" required autocomplete="off"></label>
+  <div class="seg"><label><input type="checkbox" name="e" checked>Eet mee</label><label><input type="checkbox" name="v">Vegetarisch</label></div>
+  <label>Allergie of dieetwens<input class="in" name="d"></label><button class="btn">Toevoegen</button></form></details>`
+}
+
+function tEten(w) {
+  const R = recepten(), v = vb(w), b = boodschappen(w), c = b.c, all = [...b.eten, ...b.hap, ...b.drank.filter(x => x.packs > 0)], tot = all.reduce((s, x) => s + x.cost, 0);
+  const keuze = [...R.values()].filter(r => r.id !== 'stafhap' && r.id !== 'drank');
+  const tbl = (ttl, L) => `${ttl ? `<h3 style="margin:22px 0 8px">${ttl}</h3>` : ''}<table class="stack"><thead><tr><th>Product</th><th>Nodig</th><th>Bestellen</th><th class="num">Indicatief</th><th>AH</th></tr></thead><tbody>${L.map(x => `<tr><td><b>${esc(x.n)}</b>${x.people != null && ttl === 'Avondeten' && x.people !== b.p ? ` <span class="note">(${x.people} p.)</span>` : ''}</td><td>${fmtNeed(x.need, x.u)}</td><td><b>${x.packs} ×</b> ${esc(x.pl)}</td><td class="num">${eur(x.cost)}</td><td><a href="${ah(x.q)}" target="_blank" rel="noopener">Zoek bij AH</a></td></tr>`).join('')}</tbody></table>`;
+  return `<h2>Kies het avondeten</h2><p class="lead">Hoeveelheden rekenen mee met het aantal mee-eters; vegetariërs krijgen automatisch de vega-variant.</p>
+  <div class="recs" style="margin-top:14px">${keuze.map(r => `<button class="rec${r.id === v.recept ? ' on' : ''}" data-rec="${esc(r.id)}"><b>${esc(r.l)}</b><span>${esc(r.d)}</span></button>`).join('')}</div>
+  <div class="stats" style="margin-top:22px"><div class="stat hi"><b>${c.e}</b><span>eten mee (aanmeldingen)</span></div><div class="stat"><b>${c.v}</b><span>vegetarisch</span></div><div class="stat"><b>${c.n}</b><span>aanwezig (stafhap, drank)</span></div><div class="stat"><b>${eur(tot)}</b><span>indicatief totaal</span></div><div class="stat"><b>${eur(c.n ? tot / c.n : 0)}</b><span>indicatief p.p.</span></div></div>
+  <div class="seg"><label style="font-weight:600">Aantal mee-eters aanpassen <input class="in n" type="number" min="0" data-vb="mee_eters_aangepast" value="${esc(v.mee_eters_aangepast ?? '')}" placeholder="${c.e}"></label></div>
+  ${v.recept ? tbl('Avondeten', b.eten) : '<div class="warnbox">Kies hierboven een recept; dan verschijnt de boodschappenlijst.</div>'}
+  ${b.hap.length ? tbl('Stafhap', b.hap) : ''}
+  <h3 style="margin:22px 0 8px">Drank</h3><div class="seg" style="margin-bottom:8px"><label style="font-weight:600">Flesjes p.p. <input class="in n" type="number" min="0" data-vb="flesjes_pp" value="${esc(v.flesjes_pp ?? '')}" placeholder="${b.fpp}"></label><label style="font-weight:600">Voorraad vorige week (flesjes) <input class="in n" type="number" min="0" data-vb="voorraad_bier" value="${esc(v.voorraad_bier ?? '')}" placeholder="0"></label></div>${tbl('', b.drank)}
+  <div class="okbox" style="margin-top:18px"><b>Zo bestel je:</b> kopieer de lijst en zet hem in de AH-app, of klik per regel op <i>Zoek bij AH</i>. Prijzen zijn indicatief. Bestellen vóór ${esc(D.instellingen.bestellen_voor || '23:59')} op ${fK(new Date(w.sluit))}, bezorgen op ${esc(w.locatie_naam)}.</div>
+  <button class="btn" data-act="copyshop">Kopieer boodschappenlijst</button>`
+}
+
+function tAfrekening(w) {
+  const a = draft(w), c = calc(w);
+  const f = (k, ph = '') => `<input class="in n" inputmode="decimal" data-af="${k}" value="${esc(a[k])}" placeholder="${ph}">`;
+  return `<div class="stats"><div class="stat hi"><b>${eur(c.pay)}</b><span>te betalen door de staf samen</span></div><div class="stat"><b>${eur(c.avg)}</b><span>gemiddeld p.p.</span></div><div class="stat"><b>${c.paid}/${c.n}</b><span>betaald</span></div></div>
+  <div class="grid2">
+  <div class="box"><h3>1. Bier tellen</h3><p class="note" style="margin:0 0 8px">Zaterdag bij de start en zondag aan het eind. Alleen wat op is, wordt afgerekend.</p>
+   <table><thead><tr><th></th><th class="num">Bier</th><th class="num">0.0</th></tr></thead><tbody>
+   <tr><td>Begintelling</td><td class="num">${f('bier_begin')}</td><td class="num">${f('nul_begin')}</td></tr>
+   <tr><td>Bijgeleverd</td><td class="num">${f('bier_bij', '0')}</td><td class="num">${f('nul_bij', '0')}</td></tr>
+   <tr><td>Eindtelling</td><td class="num">${f('bier_eind')}</td><td class="num">${f('nul_eind')}</td></tr>
+   <tr class="tot"><td>Gedronken</td><td class="num">${c.gb}</td><td class="num">${c.gn}</td></tr></tbody></table>
+   <p style="margin:10px 0 0">Tarief ${eur(num(a.prijs_flesje))} per flesje · biercosten <b>${eur(c.beer)}</b></p></div>
+  <div class="box"><h3>2. Avondeten (bonnen)</h3><table><tbody>${[1, 2, 3].map(i => `<tr><td><input class="in" data-af="bon${i}_omschrijving" value="${esc(a['bon' + i + '_omschrijving'])}" placeholder="Omschrijving"></td><td class="num">${f('bon' + i, '€')}</td></tr>`).join('')}
+   <tr class="tot"><td>Totaal avondeten</td><td class="num">${eur(c.din)}</td></tr></tbody></table><p class="note" style="margin:8px 0 0">Het avondeten wordt altijd gelijk verdeeld.</p></div>
+  <div class="box"><h3>3. Bijdragen</h3><dl class="kv"><dt>Kantoor per staflid</dt><dd>${eur(num(a.bijdrage_pp))} × ${c.n} = ${eur(c.kant)}</dd></dl>
+   <div class="seg" style="margin-top:10px">${f('incidenteel', '€')}<input class="in" data-af="incidenteel_van" value="${esc(a.incidenteel_van)}" placeholder="Incidentele bijdrage: van wie" style="flex:1 1 150px"></div>
+   <p style="margin:10px 0 0">Totaal bijdragen <b>${eur(c.bij)}</b>${c.over ? ` · <span class="tag ok">${eur(c.over)} over</span>` : ''}</p></div>
+  <div class="box"><h3>4. Verdeling</h3><div class="seg"><label><input type="radio" name="m" value="hoofdelijk" ${a.verdeling !== 'barschalen' ? 'checked' : ''} data-m>Hoofdelijk</label><label><input type="radio" name="m" value="barschalen" ${a.verdeling === 'barschalen' ? 'checked' : ''} data-m>Barschalen</label></div>
+   <p class="note" style="margin:10px 0 0">Barschaal (drankjes hele weekend): 1 = 0–2 · 2 = 3–4 · 3 = 5–7 · 4 = 8–10 · 5 = meer dan 10. Bier gaat naar verhouding van de schaal, avondeten gelijk.</p></div></div>
+  <div class="sec"><h2>5. Per persoon</h2>${c.miss ? '<div class="warnbox">Niet iedereen heeft een barschaal; een lege schaal telt als 0.</div>' : ''}
+  <table class="stack"><thead><tr><th>Naam</th>${a.verdeling === 'barschalen' ? '<th>Barschaal</th>' : ''}<th class="num">Te betalen</th><th>Betaald</th></tr></thead><tbody>
+  ${c.per.map(p => `<tr><td><b>${esc(p.n)}</b></td>${a.verdeling === 'barschalen' ? `<td><select class="in" style="width:90px" data-sch="${esc(p.n)}"><option value="">–</option>${[1, 2, 3, 4, 5].map(n => `<option ${num(p.s) === n ? 'selected' : ''}>${n}</option>`).join('')}</select></td>` : ''}<td class="num"><b>${eur(p.v)}</b></td><td><label class="seg" style="display:inline-flex"><input type="checkbox" data-bt="${esc(p.n)}" ${p.b ? 'checked' : ''}> ${p.b ? 'ja' : 'nee'}</label></td></tr>`).join('') || '<tr><td colspan="4">Nog geen aanwezigen; die komen uit Aanmelden.</td></tr>'}
+  <tr class="tot"><td>Totaal</td>${a.verdeling === 'barschalen' ? '<td></td>' : ''}<td class="num">${eur(c.sum)}</td><td>${Math.abs(c.sum - c.pay) < 0.5 ? 'afronding ' + eur(c.sum - c.pay) : 'verschil ' + eur(c.sum - c.pay)}</td></tr></tbody></table>
+  <p class="note">Iemand vergeten? Voeg hem toe bij Aanmelden.</p></div>
+  <div class="sec box"><h3>6. Delen en afronden</h3><label style="display:grid;gap:4px;font-weight:600;font-size:14px;max-width:520px">SumUp-link<input class="in" data-af="sumup" value="${esc(a.sumup)}" placeholder="https://pay.sumup.com/…"></label>
+   <div class="seg" style="margin-top:12px"><button class="btn ghost" data-act="copypay">Kopieer betaalbericht</button><button class="btn ghost" data-act="copykantoor">Kopieer samenvatting voor kantoor</button></div>
+   <p class="note" style="margin:10px 0 0">Stuur de samenvatting naar ${esc(D.instellingen.kantoor_mail)}. De afrekening staat na opslaan ook in de Sheet.</p></div>
+  <div class="savebar"><button class="btn" data-act="saveafr">Afrekening opslaan</button>${a.dirty ? '<span class="dirty">Niet opgeslagen</span>' : (w.afrekening ? `<span class="note">Opgeslagen${w.afrekening.door ? ' door ' + esc(w.afrekening.door) : ''}</span>` : '')}</div>`
+}
+
+/* ---------- stafscherm (zonder code) ---------- */
+let SF = null;
+async function staff(id) {
+  document.body.classList.add('staff'); document.getElementById('brand').textContent = 'Wisselweekend aanmelden'; gate.hidden = true;
+  if (!SF || SF.id !== id) { app.innerHTML = '<div class="load"><i></i><div>Laden…</div></div>'; try { SF = { id, d: await get({ actie: 'aanmelden', weekend: id }), edit: false } } catch (e) { app.innerHTML = '<section class="band"><div class="wrap sf"><div class="card"><h2>Geen verbinding</h2><p>Probeer het zo opnieuw.</p></div></div></section>'; return } }
+  const d = SF.d; if (d.fout) { app.innerHTML = `<section class="band"><div class="wrap sf"><div class="card"><h2>${esc(d.fout)}</h2><p>Controleer de link in het appje.</p></div></div></section>`; return }
+  const w = d.weekend, wd = wDate(w), s = new Date(d.sluit), me = (() => { try { return JSON.parse(LS.get('ww-aanm-' + id) || 'null') } catch (e) { return null } })();
+  const head = `<section class="hero"><div class="wrap sf"><div class="row"><div class="big" style="font-size:clamp(38px,10vw,56px)"><small>Wisselweekend</small>${wd.getDate()}/${addD(wd, 1).getDate()} ${MN[wd.getMonth()]}</div><div><h1 style="font-size:26px">${esc(w.type_naam)}</h1><div class="sub">${esc(w.locatie_naam)}</div></div></div></div></section>`;
+  let body;
+  if (!d.open && !(me && !SF.edit)) body = `<div class="card"><h2>Aanmelden is gesloten</h2><p>Aanmelden kon tot ${fK(s)} ${hm(s)}; daarna is de bestelling geplaatst. Wil je toch nog blijven? App dan je HI.</p></div>`;
+  else if (me && !SF.edit) body = `<div class="card" style="text-align:center"><div class="big-ok" style="margin:0 auto 10px">✓</div><h2>${me.blijft ? 'Je bent aangemeld' : 'Doorgegeven: je blijft niet'}, ${esc(String(me.naam).split(' ')[0])}!</h2>
+    <p>${me.blijft ? `${me.eet ? 'Je eet mee' + (me.vega ? ' (vegetarisch)' : '') : 'Je eet niet mee'}${me.allergie ? ' · ' + esc(me.allergie) : ''}.<br>Tot zaterdag op ${esc(w.locatie_naam)}!` : 'Bedankt voor het doorgeven.'}</p>
+    ${d.open ? `<p class="note">Iets veranderd? Je kunt je aanmelding aanpassen tot ${fK(s)} ${hm(s)}.</p><button class="btn ghost" data-act="staffedit">Aanmelding wijzigen</button>` : ''}</div>`;
+  else { const pre = me || {}, opt = n => `<option ${pre.naam === n ? 'selected' : ''}>${esc(n)}</option>`, has = d.staf_oud.length || d.staf_nieuw.length;
+    body = `<form data-form="staff"><div class="card"><h2>Blijf je dit weekend?</h2><p class="note" style="margin-top:0">Doorgeven kan tot <b>${fK(s)} ${hm(s)}</b>; daarna gaat de bestelling eruit.</p><div class="form" style="max-width:none">
+    ${has ? `<label>Je naam<select class="in" name="sel"><option value="">Kies je naam</option>${d.staf_oud.length ? `<optgroup label="Staf vorige week">${d.staf_oud.map(opt).join('')}</optgroup>` : ''}${d.staf_nieuw.length ? `<optgroup label="Staf komende week">${d.staf_nieuw.map(opt).join('')}</optgroup>` : ''}</select></label>
+    <label>Staat je naam er niet bij?<input class="in" name="n2" placeholder="Voor- en achternaam" autocomplete="name" value="${pre.naam && !d.staf_oud.concat(d.staf_nieuw).includes(pre.naam) ? esc(pre.naam) : ''}"></label>` : `<label>Je naam<input class="in" name="n2" placeholder="Voor- en achternaam" autocomplete="name" value="${esc(pre.naam || '')}" required></label>`}
+    <div><div style="font-weight:600;font-size:14px;margin-bottom:4px">Blijf je zaterdag?</div><div class="seg"><label><input type="radio" name="b" value="1" required ${pre.blijft !== false ? 'checked' : ''}>Ja, ik blijf</label><label><input type="radio" name="b" value="0" ${pre.blijft === false ? 'checked' : ''}>Nee</label></div></div>
+    <div><div style="font-weight:600;font-size:14px;margin-bottom:4px">Eet je mee (zaterdagavond)?</div><div class="seg"><label><input type="radio" name="e" value="1" ${pre.eet !== false ? 'checked' : ''}>Ja</label><label><input type="radio" name="e" value="0" ${pre.eet === false ? 'checked' : ''}>Nee</label><label><input type="checkbox" name="v" ${pre.vega ? 'checked' : ''}>Vegetarisch</label></div></div>
+    <label>Allergieën of dieetwensen<input class="in" name="d" value="${esc(pre.allergie || '')}" placeholder="Bijv. glutenvrij, notenallergie"></label>
+    <p class="note" style="margin:-4px 0 0">Alleen het kader ziet dit, en het wordt na het weekend gewist.</p></div></div>
+    <div class="card"><h2>Afspraken wisselweekend</h2><ul class="rules">${d.regels.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <label class="seg" style="display:flex"><label style="width:100%"><input type="checkbox" name="ak" required>Ik ga akkoord met deze afspraken</label></label>
+    <button class="btn" style="width:100%;margin-top:14px">Doorgeven</button></div></form>` }
+  app.innerHTML = head + `<section class="band" style="padding-top:4px"><div class="wrap sf">${body}${w.hi ? `<p class="note" style="text-align:center;margin-top:18px">Vragen? App je HI, ${esc(w.hi)}</p>` : ''}</div></section>`
+}
+
+/* ---------- routing ---------- */
+function staffId() { const m = location.pathname.match(/\/aanmelden\/([^/?#]+)/) || location.hash.match(/^#aanmelden\/([^/]+)/); return m ? decodeURIComponent(m[1]) : null }
+function cur() { const m = location.hash.match(/^#w\/([^/]+)/); return m ? decodeURIComponent(m[1]) : staffId() }
+function render() {
+  const h = location.hash.slice(1) || 'seizoen';
+  document.getElementById('nav-seizoen').classList.toggle('on', true);
+  if (h.startsWith('w/')) { const [, id, tab] = h.split('/'); app.innerHTML = vWeek(decodeURIComponent(id), tab || 'overzicht') }
+  else app.innerHTML = vSeason()
+}
+function rerender(keepFocus) {
+  if (staffId()) return;
+  const a = document.activeElement, ds = a && a.dataset ? Object.entries(a.dataset) : [], sel = ds.length ? ds.map(([k, v]) => `[data-${k.replace(/[A-Z]/g, m => '-' + m.toLowerCase())}="${CSS.escape(v)}"]`).join('') : null, pos = a && a.selectionStart;
+  const y = scrollY; render(); scrollTo(0, y);
+  if (keepFocus && sel) { const n = app.querySelector(sel); if (n) { n.focus(); try { n.setSelectionRange(pos, pos) } catch (e) {} } }
+}
+async function load(show) {
+  if (show) app.innerHTML = '<div class="load"><i></i><div>Laden…</div></div>';
+  try { const d = await get({ actie: 'alles', code: CODE }); if (d.fout) { if (d.code === 'toegang') return logout(); throw new Error(d.fout) } D = d; render() }
+  catch (e) { app.innerHTML = `<section class="band"><div class="wrap"><h2>Laden lukte niet</h2><p>${esc(e.message || 'Geen verbinding')}</p><button class="btn" data-act="reload">Opnieuw</button></div></section>` }
+}
+function logout() { CODE = ''; LS.del('ww-code'); D = null; gate.hidden = false; app.innerHTML = '' }
+async function start() {
+  const sid = staffId(); if (sid) return staff(sid);
+  document.body.classList.remove('staff');
+  if (!CODE) { gate.hidden = false; document.getElementById('gateNaam').value = ME; return }
+  gate.hidden = true; if (!D) await load(true); else render()
+}
+document.getElementById('gateForm').addEventListener('submit', async e => {
+  e.preventDefault(); const c = document.getElementById('gateCode').value.trim(), n = document.getElementById('gateNaam').value.trim(), err = document.getElementById('gateErr');
+  err.textContent = 'Controleren…';
+  try { const r = await get({ actie: 'check', code: c }); if (!r.ok) { err.textContent = 'Onjuiste code'; return } } catch (x) { err.textContent = 'Geen verbinding'; return }
+  err.textContent = ''; CODE = c; ME = n; LS.set('ww-code', c); LS.set('ww-naam', n); gate.hidden = true; load(true)
+});
+document.getElementById('uit').addEventListener('click', logout);
+addEventListener('hashchange', () => { if (staffId()) return staff(staffId()); if (D) { render(); scrollTo(0, 0) } });
+
+/* ---------- acties ---------- */
+const setVb = (w, k, v) => { w.voorbereiding = { ...(w.voorbereiding || {}), [k]: v } };
+app.addEventListener('click', async e => {
+  const b = e.target.closest('[data-filt],[data-act],[data-copy],[data-rec],[data-del]'); if (!b) return; const id = cur(), w = id && W(id);
+  if (b.dataset.filt) { filt = b.dataset.filt; rerender(); return }
+  if (b.dataset.rec) { setVb(w, 'recept', b.dataset.rec); rerender(); post({ actie: 'voorbereiding', code: CODE, weekend: id, recept: b.dataset.rec }); return }
+  if (b.dataset.del) { if (!confirmDel(b)) return; w.aanmeldingen = aanm(w).filter(p => p.naam !== b.dataset.del); rerender(); post({ actie: 'aanmelden', code: CODE, weekend: id, naam: b.dataset.del, verwijder: true }); return }
+  if (b.dataset.copy != null) { copy(fill(msgs(w)[+b.dataset.copy].tekst, w)); return }
+  const a = b.dataset.act;
+  if (a === 'reload') load(true);
+  if (a === 'staffedit') { SF.edit = true; staff(SF.id) }
+  if (a === 'unstaf') { setVb(w, 'stafco', ''); rerender(); post({ actie: 'voorbereiding', code: CODE, weekend: id, stafco: '' }) }
+  if (a === 'copylink') copy('https://' + alink(w));
+  if (a === 'copypay') { const m = D.appjes.find(x => /\{bedragen\}/.test(x.tekst)); copy(m ? fill(m.tekst, w) : calc(w).per.map(p => `${p.n}  ${eur(p.v)}`).join('\n')) }
+  if (a === 'copyshop') { const s = boodschappen(w), L = [...s.eten, ...s.hap, ...s.drank.filter(x => x.packs > 0)], R = recepten();
+    copy(`Boodschappen wisselweekend ${fK(wDate(w))} – ${w.locatie_naam}\n${vb(w).recept && R.get(vb(w).recept) ? R.get(vb(w).recept).l + ', ' : ''}${s.p} mee-eters, ${s.c.n} aanwezig\n\n` + L.map(x => `${x.packs} × ${x.n} (${x.pl})`).join('\n')) }
+  if (a === 'copykantoor') { const c = calc(w), d = draft(w);
+    copy(`Afrekening wisselweekend ${fK(wDate(w))} – ${w.locatie_naam} (${w.type_naam})\nHI: ${w.kader?.hi || ''}\nAanwezig: ${c.n}\nBier: ${c.gb} + 0.0: ${c.gn} flesjes = ${eur(c.beer)}\nAvondeten: ${eur(c.din)}\nBijdrage kantoor: ${eur(c.kant)}${num(d.incidenteel) ? `\nIncidentele bijdrage: ${eur(num(d.incidenteel))} (${d.incidenteel_van})` : ''}\nTe betalen door staf: ${eur(c.pay)} (gem. ${eur(c.avg)} p.p.)\nVerdeling: ${d.verdeling}\nBetaald: ${c.paid} van ${c.n}`) }
+  if (a === 'saveafr') { const d = draft(w), c = calc(w); b.disabled = true; b.textContent = 'Opslaan…';
+    const af = {}; Object.keys(d).forEach(k => { if (k !== 'pers' && k !== 'dirty') af[k] = d[k] });
+    const r = await post({ actie: 'afrekening', code: CODE, weekend: id, door: ME, afrekening: af, personen: c.per.map(p => ({ naam: p.n, barschaal: p.s, betaald: p.b })) });
+    if (r.ok) { delete drafts[id]; toast('Afrekening opgeslagen'); await load(false) } else { b.disabled = false; b.textContent = 'Afrekening opslaan' } }
+});
+function confirmDel(b) { if (b.dataset.sure) return true; b.dataset.sure = '1'; b.textContent = 'Zeker?'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Verwijder' } }, 3000); return false }
+app.addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target, id = cur(), w = W(id);
+  if (f.dataset.form === 'staff') {
+    const naam = ((f.n2 && f.n2.value.trim()) || (f.sel && f.sel.value) || '').trim(); if (!naam) { toast('Kies of vul je naam in'); return }
+    const o = { naam, blijft: f.b.value === '1', eet: f.e.value === '1', vega: f.v.checked, allergie: f.d.value.trim() };
+    const btn = f.querySelector('button.btn'); btn.disabled = true; btn.textContent = 'Versturen…';
+    const r = await post({ actie: 'aanmelden', weekend: id, ...o, akkoord: f.ak.checked });
+    if (r.ok) { LS.set('ww-aanm-' + id, JSON.stringify(o)); SF.edit = false; staff(id); scrollTo(0, 0) } else { btn.disabled = false; btn.textContent = 'Doorgeven'; if (r.code === 'gesloten') { SF = null; staff(id) } }
+    return }
+  const n = (f.n?.value || '').trim(); if (!n) return;
+  if (f.dataset.form === 'staf') { setVb(w, 'stafco', n); rerender(); toast('Je bent aanspreekpunt voor dit weekend'); post({ actie: 'voorbereiding', code: CODE, weekend: id, stafco: n }) }
+  if (f.dataset.form === 'aanm') { const o = { naam: n, blijft: 'ja', eet_mee: f.e.checked, vega: f.v.checked, allergie: f.d.value.trim(), akkoord: false, bron: 'HI' };
+    w.aanmeldingen = aanm(w).filter(p => p.naam.toLowerCase() !== n.toLowerCase()).concat(o); rerender();
+    post({ actie: 'aanmelden', code: CODE, weekend: id, naam: n, blijft: true, eet: o.eet_mee, vega: o.vega, allergie: o.allergie }) }
+});
+app.addEventListener('input', e => { const t = e.target, d = t.dataset, w = W(cur()); if (!w) return;
+  if (d.af) { const a = draft(w); a[d.af] = t.value; a.dirty = true; rerender(true) } });
+app.addEventListener('change', e => { const t = e.target, d = t.dataset, id = cur(), w = W(id); if (!w) return;
+  if (d.task) { const st = (w.taakstatus ||= {})[d.task] ||= {}; st.klaar = t.checked; rerender(); post({ actie: 'taak', code: CODE, weekend: id, taak: d.task, klaar: t.checked, verantwoordelijke: st.verantwoordelijke || '', door: ME }) }
+  else if (d.own) { const st = (w.taakstatus ||= {})[d.own] ||= {}; st.verantwoordelijke = t.value.trim(); post({ actie: 'taak', code: CODE, weekend: id, taak: d.own, klaar: !!st.klaar, verantwoordelijke: st.verantwoordelijke, door: ME }); t.blur(); rerender() }
+  else if (d.org) { setVb(w, 'organisator_' + d.org, t.value.trim()); post({ actie: 'voorbereiding', code: CODE, weekend: id, ['organisator_' + d.org]: t.value.trim() }) }
+  else if (d.vb) { setVb(w, d.vb, t.value.trim()); rerender(); post({ actie: 'voorbereiding', code: CODE, weekend: id, [d.vb]: t.value.trim() }) }
+  else if (d.m != null) { const a = draft(w); a.verdeling = t.value; a.dirty = true; rerender() }
+  else if (d.sch) { const a = draft(w); (a.pers[d.sch] ||= {}).s = t.value; a.dirty = true; rerender() }
+  else if (d.bt) { const a = draft(w); (a.pers[d.bt] ||= {}).b = t.checked; a.dirty = true; rerender() }
+});
+addEventListener('beforeunload', e => { if (Object.values(drafts).some(d => d.dirty)) { e.preventDefault(); e.returnValue = '' } });
+start();
+}
+</script>
+</body>
+</html>
